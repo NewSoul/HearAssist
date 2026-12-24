@@ -1,9 +1,12 @@
 #include "offline_dsp.h"
 #include "signal_fixtures.h"
 
+#include <algorithm>
 #include <cassert>
 #include <cmath>
 #include <string>
+#include <sstream>
+#include <vector>
 
 using namespace hearassist;
 using namespace hearassist::tools;
