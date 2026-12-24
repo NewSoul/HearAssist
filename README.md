@@ -41,4 +41,4 @@ HearAssist is a planned, fully local Windows desktop hearing-assistance applicat
 - [Test results and evidence ledger](docs/TEST_RESULTS.md)
 - [Session handoff](docs/SESSION_HANDOFF.md)
 
-Initial portable build scaffold is under `include/hearassist/`, `tests/`, and `.github/workflows/`.
+Initial portable build scaffold is under `include/hearassist/`, `tests/`, `tools/`, and `.github/workflows/`. The WAV utilities are offline test tools, not part of the real-time audio path.
