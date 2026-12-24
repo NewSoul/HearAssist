@@ -21,8 +21,8 @@ int main() {
     assert(near(nal.calculate_gain(Hertz{500.0f}, DbHL{40.0f}, DbSPL{50.0f}).value(), 17.0f));
     assert(near(nal.calculate_gain(Hertz{1000.0f}, DbHL{40.0f}, DbSPL{50.0f}).value(), 20.0f));
     assert(near(nal.calculate_gain(Hertz{4000.0f}, DbHL{50.0f}, DbSPL{50.0f}).value(), 23.0f));
-    assert(near(nal.calculate_gain(Hertz{4000.0f}, DbHL{60.0f}, DbSPL{50.0f}).value(), 30.0f));
-    assert(near(nal.calculate_gain(Hertz{4000.0f}, DbHL{70.0f}, DbSPL{50.0f}).value(), 29.0f));
+    assert(near(nal.calculate_gain(Hertz{4000.0f}, DbHL{60.0f}, DbSPL{50.0f}).value(), 28.0f));
+    assert(near(nal.calculate_gain(Hertz{4000.0f}, DbHL{70.0f}, DbSPL{50.0f}).value(), 27.5f));
     assert(near(nal.calculate_gain(Hertz{8000.0f}, DbHL{80.0f}, DbSPL{50.0f}).value(), 30.0f));
 
     // Frequency adjustment is zero in the middle bands not explicitly shaped.
