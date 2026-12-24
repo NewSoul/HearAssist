@@ -2,7 +2,7 @@
 
 **Updated:** 2026-12-24  
 **Current phase:** P1 — portable DSP core  
-**Next task:** verify MOSL Legacy CI; then begin model comparison and corrected compressor design.
+**Next task:** implement and test the EarFix legacy multiband WDRC gain curve using explicit dBFS inputs, then begin the corrected compressor design.
 
 ## Current project state
 - Product baseline and initial target device are established.
@@ -18,16 +18,16 @@
 - Six-frequency binaural audiogram (250, 500, 1000, 2000, 4000, 8000 Hz) and EarFix-compatible linear-in-Hz interpolation with endpoint clamping.
 - Half-Gain legacy implementation and tests.
 - NAL Legacy JUCE-independent port and numeric tests. CI run #17 passed Configure, Build, and Test.
-- MOSL Legacy JUCE-independent port and numeric tests are now added; CI run #22 is pending at last inspection.
+- MOSL Legacy JUCE-independent port and numeric tests are added; CI run #25 passed Configure, Build, and Test.
 - MOSL preserves the source defaults and quirks: brightness boost off, bass emphasis default 1, default 8/200 ms timing, threshold 65 dB SPL, and the same +0.02 low-mid factor offset for bass emphasis levels 1 and 2.
 - Both NAL and MOSL input-level APIs use explicit DbSPL values; there is no implicit dBFS conversion.
 
 ## Immediate next actions
 1. NAL Legacy CI run #17 for commit `bfaa1a1a` passed Configure, Build, and Test.
-1. Confirm GitHub Actions run #22 for the MOSL commit.
-2. If successful, record the full legacy-model parity baseline.
+1. Implement EarFix's processor-level legacy WDRC gain curve as a separate typed dBFS function.
+2. Add boundary and ratio tests for the -40 dBFS knee.
 3. Compare model gain curves and document source quirks.
-4. Design a corrected compressor path with explicit dBFS calibration, preserving Legacy model outputs unchanged.
+4. Design the corrected compressor path with explicit dBFS calibration, preserving Legacy model outputs unchanged.
 
 ## Safety and scope boundaries
 - No local VS/SDK/WDK installation for current P1.
