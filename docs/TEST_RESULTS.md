@@ -39,7 +39,8 @@ Evidence classes:
 | #25 | `4c01e3bc` | MOSL Legacy implementation with shared CompressionParams header | PASS — Configure, Build, Test all succeeded |
 | #28 | `1f3d7e37` | Adds typed dBFS EarFix legacy WDRC gain curve and boundary tests | PASS — Configure, Build, Test all succeeded |
 | #31 | `f717eff4` | Adds corrected conventional dBFS WDRC static curve and tests | PASS — Configure, Build, Test all succeeded |
-| #35 | `f7b80a08` | Adds RMS power envelope follower and attack/release tests | IN PROGRESS at last inspection |
+| #35 | `f7b80a08` | First asymmetric power detector attempt | FAIL — steady-state sine test showed detector bias; implementation redesigned with a separate RMS integration stage |
+| #37 | `1a76eb1b` | Two-stage RMS envelope detector with independent attack/release smoothing | IN PROGRESS at last inspection |
 
 [Open GitHub Actions](https://github.com/NewSoul/HearAssist/actions)
 
