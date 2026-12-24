@@ -29,6 +29,10 @@ int main() {
 
     assert(processor.prepare(sample_rate, 10.0f, 100.0f));
     assert(processor.sample_rate() == sample_rate);
+    assert(StereoMultibandProcessor::validate_snapshot(snapshot));
+    auto invalid_snapshot = snapshot;
+    invalid_snapshot.left.bands[0].ratio = 0.5f;
+    assert(!StereoMultibandProcessor::validate_snapshot(invalid_snapshot));
 
     // Flat zero-gain snapshot reconstructs both channels at unity.
     double input_power = 0.0;
