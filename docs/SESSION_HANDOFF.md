@@ -22,15 +22,16 @@
 - EarFix processor-level legacy WDRC gain-taper curve is ported as a separate dBFS-typed function with knee -40 dBFS; CI run #28 passed Configure, Build, and Test.
 - A separate corrected conventional WDRC static transfer curve is implemented. It uses an explicit dBFS knee, ratio, soft gain, and makeup gain; it is not substituted for the legacy curve. CI run #31 passed Configure, Build, and Test.
 - A two-stage RMS envelope follower is implemented: 20 ms mean-square integration followed by separate attack/release smoothing of RMS amplitude. It returns typed dBFS, floors silence at -120 dBFS, and sanitizes non-finite samples. The initial asymmetric power detector failed the steady-sine RMS test; the revised implementation passed CI run #37.
-- An offline WAV utility is added under tools/: reader supports PCM16/24/32 and IEEE float32; writer emits float32 WAV. Round-trip, PCM16 decode, malformed input, and invalid writer cases are covered; CI run #39 passed Configure, Build, and Test.
+- An offline WAV utility is added under tools/: reader supports PCM16/24/32 and IEEE float32; writer emits float32 WAV. Tests cover float32 round-trip, PCM16/24/32 decoding, malformed input, invalid writer input, and RIFF odd-byte padding; the corrected WAV test suite passed run #43.
+- Deterministic offline fixtures are added for sine, logarithmic sweep, impulse, silence, and level-step signals. Their CI run #46 is pending at last inspection.
 - MOSL preserves the source defaults and quirks: brightness boost off, bass emphasis default 1, default 8/200 ms timing, threshold 65 dB SPL, and the same +0.02 low-mid factor offset for bass emphasis levels 1 and 2.
 - Both NAL and MOSL input-level APIs use explicit DbSPL values; there is no implicit dBFS conversion.
 
 ## Immediate next actions
 1. NAL Legacy CI run #17 for commit `bfaa1a1a` passed Configure, Build, and Test.
-1. Expand WAV codec tests to PCM24/PCM32 and malformed chunk cases; fix any issues.
-2. Add deterministic synthetic fixtures for tones, sweeps, impulses, silence, and level steps.
-3. Build an offline multiband processing prototype using six audiogram bands, model gain targets, RMS envelope, and corrected WDRC curve.
+1. Confirm GitHub Actions run #46 for synthetic signal fixtures.
+2. Build an offline multiband processing prototype using six audiogram bands, model gain targets, RMS envelope, and corrected WDRC curve.
+3. Test frequency response and gain across tones/sweeps, plus transient response and clipping.
 4. Keep model-level SPL metadata separate from digital dBFS processing.
 
 ## Safety and scope boundaries
