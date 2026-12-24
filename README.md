@@ -34,6 +34,7 @@ HearAssist is a planned, fully local Windows desktop hearing-assistance applicat
 - [Roadmap](docs/DEVELOPMENT_ROADMAP.md)
 - [P1 DSP core plan](docs/P1_DSP_CORE_PLAN.md)
 - [EarFix legacy model parity](docs/LEGACY_MODEL_PARITY.md)
+- [Corrected WDRC design](docs/CORRECTED_WDRC_DESIGN.md)
 - [Environment](docs/ENVIRONMENT.md)
 - [EarFix algorithm analysis](docs/EARFIX_ALGORITHM_ANALYSIS.md)
 - [Windows APO research](docs/WINDOWS_APO_RESEARCH.md)
