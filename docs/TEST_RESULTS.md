@@ -4,6 +4,7 @@
 
 Use the labels below consistently:
 - **Measured:** directly tested on the user's machine with output recorded.
+- **CI-confirmed:** built and tested on the specified GitHub-hosted runner.
 - **Source-confirmed:** observed in source code or INF content.
 - **Documented:** supported by vendor documentation, not yet tested on this machine.
 - **Hypothesis:** design proposal awaiting evidence.
@@ -24,7 +25,16 @@ Use the labels below consistently:
 | Current MFX | Realtek RtkAPOMFX CLSID | Source/configuration-confirmed |
 | Current EFX | Equalizer APO Post-Mix CLSID | Source/configuration-confirmed |
 | Base INF inspected sections | No componentized AddComponent section found | Source-confirmed |
-| EarFix model behavior | See EARFIX_ALGORITHM_ANALYSIS.md | Source-confirmed |
+| EarFix Half-Gain formula | 0.5 × hearing loss + overall offset, clamped 0–40 dB; no compression | Source-confirmed |
+| EarFix audiogram | Six points at 250, 500, 1000, 2000, 4000, 8000 Hz; linear-in-Hz interpolation | Source-confirmed |
+
+## Portable DSP CI
+| Commit / run | Scope | Result | Evidence |
+|---|---|---|---|
+| `b2528114` / run #4 | Initial CMake configure, MSVC build, and unit test on hosted Windows runner | PASS | Configure, Build, Test all succeeded |
+| `350bf2ec` / run #12 | Separate unit/model/audiogram test executables; runtime assertions enabled in Release | PENDING at last check | [GitHub Actions run #12](https://github.com/NewSoul/HearAssist/actions/runs/51588375063) |
+
+The CI result applies only to the portable DSP source and synthetic tests. It is not a local build on the user's PC, Windows audio integration, APO validation, or clinical validation.
 
 ## Documented mechanism (not device-tested)
 - Windows Extension INF can extend a base device and create software components.
@@ -32,21 +42,12 @@ Use the labels below consistently:
 - SYSVAD provides a Microsoft reference implementation.
 
 ## Not yet proven
-- HearAssist APO compiled.
-- HearAssist APO loaded into audiodg.
+- NAL legacy and MOSL parity tests pass.
+- HearAssist APO compiled or loaded into audiodg.
 - Audio demonstrably passed through HearAssist APO.
 - SYSVAD installation and processing test passed.
 - Realtek Extension INF installed and bound.
 - HearAssist EFX activated on ALC897.
-
-## Portable DSP CI
-
-| Commit / run | Scope | Result | Evidence |
-|---|---|---|---|
-| `b2528114` / run #4 | CMake configure, MSVC build, initial unit tests on GitHub-hosted Windows runner | PASS | All three workflow steps completed successfully |
-| `2c63a760` / run #7 | Adds EarFix Half-Gain legacy formula and boundary tests | IN PROGRESS at last check | GitHub Actions run 51588177203 |
-
-The hosted CI result validates the repository's portable C++ build only. It does not mean the code has been compiled on the user's PC, integrated with Windows audio, or clinically validated.
 
 ## Test record template
 For every test, record:
