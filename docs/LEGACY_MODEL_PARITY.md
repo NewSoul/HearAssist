@@ -1,6 +1,6 @@
 # EarFix Legacy Model Parity Notes
 
-**Status:** source-port implementation added; MOSL CI pending  
+**Status:** model source ports CI-confirmed; processor WDRC curve added, CI pending  
 **Date:** 2026-12-24
 
 This document records the behavior intentionally preserved by the portable C++ model ports. "Parity" here means reproducing the audited EarFix model formulas and parameter defaults. It does not mean clinical validation, NAL-NL2 compliance, or equivalence of the complete JUCE plugin signal path.
@@ -53,11 +53,12 @@ This document records the behavior intentionally preserved by the portable C++ m
 
 ## Important integration distinction
 
-The model classes expose both a static gain calculation and compression parameters. The original plugin processor also has its own multiband envelope/WDRC implementation. Its signal-level domain is digital full scale, while the model thresholds are documented as dB SPL. The processor's custom WDRC knee/curve does not constitute a calibrated SPL compressor merely because the model exposes a dB SPL threshold.
+The model classes expose both a static gain calculation and compression parameters. The original plugin processor also has its own multiband envelope/WDRC implementation. Its signal-level domain is dBFS, while the model thresholds are documented as dB SPL. The processor samples the uncompressed model target using a fixed +25 dBFS reference, then applies its own level-dependent curve with a fixed -40 dBFS knee. It uses model compression ratios but not model thresholds; it also uses global 5/50 or 10/150 ms envelope timing, so MOSL's 8/200, 5/150, and 10/300 ms model timing is not actually used by that processor path. This custom gain-taper curve does not constitute a calibrated SPL compressor merely because the model exposes a dB SPL threshold.
 
 HearAssist therefore keeps:
 1. Legacy model formulas and parameters for reproducible parity.
-2. A separate, future corrected processing layer with explicit dBFS-to-acoustic-calibration boundaries.
+2. The processor-level legacy WDRC gain-taper curve as a separate dBFS function.
+3. A separate, future corrected processing layer with explicit dBFS-to-acoustic-calibration boundaries.
 
 No conversion between dB HL, dB SPL, and dBFS is inferred from numeric values alone. Any absolute SPL mapping requires an explicit transducer/output calibration procedure.
 
@@ -67,6 +68,7 @@ No conversion between dB HL, dB SPL, and dBFS is inferred from numeric values al
 - `include/hearassist/models/nal_legacy.h`
 - `include/hearassist/models/mosl_legacy.h`
 - `include/hearassist/compression_params.h`
+- `include/hearassist/legacy_wdrc.h`
 - `tests/test_half_gain.cpp`
 - `tests/test_nal_legacy.cpp`
 - `tests/test_mosl_legacy.cpp`
@@ -75,5 +77,6 @@ No conversion between dB HL, dB SPL, and dBFS is inferred from numeric values al
 
 - Half-Gain and audiogram tests: CI-confirmed.
 - NAL Legacy tests: CI-confirmed (run #17).
-- MOSL Legacy tests: CI pending; do not mark as passed until the latest run succeeds.
-- Complete audio-block WDRC, latency, clipping, and real-time behavior: not yet implemented or validated.
+- MOSL Legacy tests: CI-confirmed (run #25).
+- Legacy WDRC curve tests: CI pending (run #28 at last inspection).
+- Complete audio-block multiband processing, latency, clipping, and real-time behavior: not yet implemented or validated.
