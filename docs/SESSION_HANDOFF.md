@@ -30,10 +30,10 @@
 
 ## Immediate next actions
 1. NAL Legacy CI run #17 for commit `bfaa1a1a` passed Configure, Build, and Test.
-1. Implement a stereo six-band processing prototype with independent ear state and immutable caller-supplied parameter snapshots.
-2. Use per-band RMS envelopes and corrected WDRC gain curves; keep output trim separate.
-3. Test flat reconstruction, left/right independence, and compression response.
-4. Add peak protection only after measuring headroom; do not silently hard-clip.
+1. Verify GitHub Actions run #59 for the stereo multiband processor.
+2. Fix any frequency-response, gain, or runtime issues found by CI.
+3. Add offline multiband WAV processing and report per-band/output measurements.
+4. Design peak protection only after measuring headroom; do not silently hard-clip.
 
 ## Safety and scope boundaries
 - No local VS/SDK/WDK installation for current P1.
