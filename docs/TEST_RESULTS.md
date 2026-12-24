@@ -51,7 +51,7 @@ Evidence classes:
 | #64 | `0983ac0f` | Offline WAV-to-stereo-processor integration utility and tests | PASS — Configure, Build, Test all succeeded |
 | #67 | `d824a97b` | Adds end-to-end frequency response at 13 frequencies and impulse headroom test | PASS — Configure, Build, Test all succeeded |
 | #70 | `ad173ab7` | Adds bounded SPSC snapshot queue and concurrent stress test | PASS — Configure, Build, Test all succeeded |
-| #72 | `3e8c8ae7` | Adds snapshot validation and lock-free atomic compile-time requirement | PASS — Configure, Build, Test all succeeded |
+| #72 | `3e8c8ae7` | Adds snapshot validation and lock-free atomic compile-time requirement | PASS — Configure, Build, all 15 CTest tests passed |
 
 [Open GitHub Actions](https://github.com/NewSoul/HearAssist/actions)
 
