@@ -30,9 +30,9 @@
 
 ## Immediate next actions
 1. NAL Legacy CI run #17 for commit `bfaa1a1a` passed Configure, Build, and Test.
-1. Confirm GitHub Actions run #64 for offline WAV integration.
-2. Add frequency sweep response reporting and peak/transient measurements.
-3. Review real-time path for allocations, locks, and configuration lifetime.
+1. Add end-to-end frequency-response and transient tests using the offline WAV harness.
+2. Review real-time path for allocations, locks, coefficient updates, and configuration lifetime.
+3. Benchmark CPU cost before optimizing per-sample gain conversion.
 4. Keep the offline harness separate from the real-time production path.
 
 ## Safety and scope boundaries
