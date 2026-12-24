@@ -6,6 +6,7 @@
 #include "wav_io.h"
 
 #include <string>
+#include <utility>
 
 namespace hearassist::tools {
 
