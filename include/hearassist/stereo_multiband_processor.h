@@ -35,6 +35,7 @@ public:
         float attack_ms,
         float release_ms,
         float gain_smoothing_ms = 10.0f) noexcept {
+        prepared_ = false;
         if (!std::isfinite(sample_rate) || sample_rate <= 0.0 ||
             !std::isfinite(gain_smoothing_ms) || gain_smoothing_ms <= 0.0f)
             return false;
@@ -56,6 +57,25 @@ public:
         reset();
         prepared_ = true;
         return true;
+    }
+
+    [[nodiscard]] static bool validate_snapshot(
+        const ProcessingSnapshot& snapshot) noexcept {
+        if (!std::isfinite(snapshot.digital_knee.value()) ||
+            !std::isfinite(snapshot.output_gain.value()))
+            return false;
+
+        const auto valid_ear = [](const EarCorrection& ear) {
+            for (const auto& band : ear.bands) {
+                if (!std::isfinite(band.soft_gain.value()) ||
+                    !std::isfinite(band.ratio) || band.ratio < 1.0f ||
+                    !std::isfinite(band.makeup_gain.value()))
+                    return false;
+            }
+            return true;
+        };
+
+        return valid_ear(snapshot.left) && valid_ear(snapshot.right);
     }
 
     void reset() noexcept {
