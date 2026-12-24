@@ -2,7 +2,7 @@
 
 **Updated:** 2026-12-24  
 **Current phase:** P1 — portable DSP core  
-**Next task:** confirm corrected WDRC CI, then implement the real-time envelope follower and offline WAV test harness.
+**Next task:** implement the RMS power envelope follower with attack/release smoothing, then add offline WAV tests.
 
 ## Current project state
 - Product baseline and initial target device are established.
@@ -20,15 +20,15 @@
 - NAL Legacy JUCE-independent port and numeric tests. CI run #17 passed Configure, Build, and Test.
 - MOSL Legacy JUCE-independent port and numeric tests are added; CI run #25 passed Configure, Build, and Test.
 - EarFix processor-level legacy WDRC gain-taper curve is ported as a separate dBFS-typed function with knee -40 dBFS; CI run #28 passed Configure, Build, and Test.
-- A separate corrected conventional WDRC static transfer curve is implemented. It uses an explicit dBFS knee, ratio, soft gain, and makeup gain; it is not substituted for the legacy curve. Tests are added; CI run #31 is pending at last inspection.
+- A separate corrected conventional WDRC static transfer curve is implemented. It uses an explicit dBFS knee, ratio, soft gain, and makeup gain; it is not substituted for the legacy curve. CI run #31 passed Configure, Build, and Test.
 - MOSL preserves the source defaults and quirks: brightness boost off, bass emphasis default 1, default 8/200 ms timing, threshold 65 dB SPL, and the same +0.02 low-mid factor offset for bass emphasis levels 1 and 2.
 - Both NAL and MOSL input-level APIs use explicit DbSPL values; there is no implicit dBFS conversion.
 
 ## Immediate next actions
 1. NAL Legacy CI run #17 for commit `bfaa1a1a` passed Configure, Build, and Test.
-1. Confirm GitHub Actions run #31 for corrected WDRC tests.
-2. Implement a power/RMS envelope follower with attack/release coefficients and per-band state.
-3. Add a deterministic WAV test harness for tones, sweeps, impulses, silence, and level steps.
+1. Implement a power/RMS envelope follower with attack/release coefficients and per-band state.
+2. Add deterministic tests for silence, steady-state level, attack, and release.
+3. Add a WAV test harness for tones, sweeps, impulses, silence, and level steps.
 4. Keep model-level SPL metadata separate from digital dBFS processing.
 
 ## Safety and scope boundaries
