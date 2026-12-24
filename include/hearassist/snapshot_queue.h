@@ -23,6 +23,9 @@ public:
 
     // Control thread only. Returns false when full; caller may retry later.
     [[nodiscard]] bool try_publish(const ProcessingSnapshot& snapshot) noexcept {
+        if (!StereoMultibandProcessor::validate_snapshot(snapshot))
+            return false;
+
         const std::size_t head = head_.load(std::memory_order_relaxed);
         const std::size_t next = increment(head);
         if (next == tail_.load(std::memory_order_acquire))
@@ -65,6 +68,8 @@ private:
     alignas(64) std::atomic<std::size_t> tail_{0};
 };
 
+static_assert(std::atomic<std::size_t>::is_always_lock_free,
+              "SPSC queue requires lock-free size_t atomics on the target platform");
 static_assert(std::is_trivially_copyable<ProcessingSnapshot>::value,
               "ProcessingSnapshot must remain trivially copyable for lock-free handoff");
 
