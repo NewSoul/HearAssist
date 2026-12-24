@@ -21,7 +21,7 @@
 - MOSL Legacy JUCE-independent port and numeric tests are added; CI run #25 passed Configure, Build, and Test.
 - EarFix processor-level legacy WDRC gain-taper curve is ported as a separate dBFS-typed function with knee -40 dBFS; CI run #28 passed Configure, Build, and Test.
 - A separate corrected conventional WDRC static transfer curve is implemented. It uses an explicit dBFS knee, ratio, soft gain, and makeup gain; it is not substituted for the legacy curve. CI run #31 passed Configure, Build, and Test.
-- A one-pole RMS/power envelope follower is implemented. It uses independent attack/release coefficients, returns typed dBFS, floors silence at -120 dBFS, and sanitizes non-finite samples. Tests cover steady-state sine/DC, attack, release, reset, invalid configuration, and NaN handling; CI run #35 is pending at last inspection.
+- A two-stage RMS envelope follower is implemented: 20 ms mean-square integration followed by separate attack/release smoothing of RMS amplitude. It returns typed dBFS, floors silence at -120 dBFS, and sanitizes non-finite samples. The initial asymmetric power detector failed the steady-sine RMS test; the revised implementation is under CI run #37.
 - MOSL preserves the source defaults and quirks: brightness boost off, bass emphasis default 1, default 8/200 ms timing, threshold 65 dB SPL, and the same +0.02 low-mid factor offset for bass emphasis levels 1 and 2.
 - Both NAL and MOSL input-level APIs use explicit DbSPL values; there is no implicit dBFS conversion.
 
