@@ -14,10 +14,13 @@ target_compile_features(hearassist_dsp INTERFACE cxx_std_17)
 
 include(CTest)
 if(BUILD_TESTING)
-    add_executable(hearassist_dsp_tests
-        tests/test_units.cpp
-        tests/test_half_gain.cpp
-    )
-    target_link_libraries(hearassist_dsp_tests PRIVATE hearassist_dsp)
-    add_test(NAME hearassist_dsp_tests COMMAND hearassist_dsp_tests)
+    function(add_hearassist_test test_name source_file)
+        add_executable(${test_name} ${source_file})
+        target_link_libraries(${test_name} PRIVATE hearassist_dsp)
+        add_test(NAME ${test_name} COMMAND ${test_name})
+    endfunction()
+
+    add_hearassist_test(test_units tests/test_units.cpp)
+    add_hearassist_test(test_half_gain tests/test_half_gain.cpp)
+    add_hearassist_test(test_audiogram tests/test_audiogram.cpp)
 endif()
