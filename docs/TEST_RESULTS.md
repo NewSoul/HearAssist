@@ -48,7 +48,7 @@ Evidence classes:
 | #54 | `04fc6673` | Adds LR4 six-band splitter with phase-compensated reconstruction tests | PASS — Configure, Build, Test all succeeded |
 | #59 | `ddb73691` | First stereo multiband processor integration test | FAIL — test assumed a single total-signal RMS level rather than per-band levels; revised test compares quiet/loud response |
 | #60 | `650ce14e` | Revised multiband WDRC integration test | PASS — Configure, Build, Test all succeeded |
-| #64 | `0983ac0f` | Offline WAV-to-stereo-processor integration utility and tests | IN PROGRESS at last inspection |
+| #64 | `0983ac0f` | Offline WAV-to-stereo-processor integration utility and tests | PASS — Configure, Build, Test all succeeded |
 
 [Open GitHub Actions](https://github.com/NewSoul/HearAssist/actions)
 
