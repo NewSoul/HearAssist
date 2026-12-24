@@ -5,6 +5,7 @@
 #include <cstdint>
 #include <sstream>
 #include <string>
+#include <vector>
 
 using hearassist::tools::WavAudio;
 using hearassist::tools::read_wav;
