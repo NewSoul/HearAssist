@@ -46,13 +46,11 @@ public:
     }
 
     void reset() noexcept {
-        for (auto& crossover : splitters_) {
-            // Re-prepare is intentionally avoided here; Biquad state is reset by
-            // the enclosing prepare call. Runtime reset is provided below.
-            (void)crossover;
-        }
-        // Recreate filter state by retaining coefficients is not exposed by Biquad;
-        // prepare() is the supported reset boundary for this initial prototype.
+        for (auto& crossover : splitters_)
+            crossover.reset();
+        for (auto& band : allpass_)
+            for (auto& section : band)
+                section.reset();
     }
 
     [[nodiscard]] std::array<float, kBandCount> process_sample(float input) noexcept {
