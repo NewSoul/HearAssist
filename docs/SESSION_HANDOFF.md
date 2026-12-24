@@ -30,10 +30,10 @@
 
 ## Immediate next actions
 1. NAL Legacy CI run #17 for commit `bfaa1a1a` passed Configure, Build, and Test.
-1. Verify GitHub Actions run #59 for the stereo multiband processor.
-2. Fix any frequency-response, gain, or runtime issues found by CI.
-3. Add offline multiband WAV processing and report per-band/output measurements.
-4. Design peak protection only after measuring headroom; do not silently hard-clip.
+1. Add an offline WAV-to-processor integration utility and deterministic end-to-end test.
+2. Measure input/output RMS, peak, and gain for generated test signals.
+3. Add explicit headroom/peak tests; do not silently hard-clip.
+4. Keep the offline harness separate from the real-time production path.
 
 ## Safety and scope boundaries
 - No local VS/SDK/WDK installation for current P1.
