@@ -41,4 +41,4 @@ HearAssist is a planned, fully local Windows desktop hearing-assistance applicat
 - [Test results and evidence ledger](docs/TEST_RESULTS.md)
 - [Session handoff](docs/SESSION_HANDOFF.md)
 
-Initial portable build scaffold is under `include/hearassist/`, `tests/`, `tools/`, and `.github/workflows/`. The DSP core includes an LR4 six-band splitter prototype. The WAV utilities and synthetic signal fixtures are offline test tools, not part of the real-time audio path.
+Initial portable build scaffold is under `include/hearassist/`, `tests/`, `tools/`, and `.github/workflows/`. The DSP core includes an LR4 six-band splitter and a stereo multiband processing prototype. The WAV utilities and synthetic signal fixtures are offline test tools, not part of the real-time audio path.
