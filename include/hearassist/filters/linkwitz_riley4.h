@@ -15,6 +15,10 @@ public:
         high2_.set_highpass(sample_rate, cutoff_hz);
     }
 
+    void reset() noexcept {
+        low1_.reset(); low2_.reset(); high1_.reset(); high2_.reset();
+    }
+
     [[nodiscard]] float process_low(float input) noexcept {
         return low2_.process(low1_.process(input));
     }
@@ -39,6 +43,10 @@ public:
         low2_.set_lowpass(sample_rate, cutoff_hz);
         high1_.set_highpass(sample_rate, cutoff_hz);
         high2_.set_highpass(sample_rate, cutoff_hz);
+    }
+
+    void reset() noexcept {
+        low1_.reset(); low2_.reset(); high1_.reset(); high2_.reset();
     }
 
     [[nodiscard]] float process(float input) noexcept {
