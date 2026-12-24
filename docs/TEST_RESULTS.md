@@ -38,7 +38,7 @@ Evidence classes:
 | #22 | `4be665e2` | MOSL Legacy implementation and numeric tests (before shared compression type extraction) | FAIL — shared CompressionParams declaration missing |
 | #25 | `4c01e3bc` | MOSL Legacy implementation with shared CompressionParams header | PASS — Configure, Build, Test all succeeded |
 | #28 | `1f3d7e37` | Adds typed dBFS EarFix legacy WDRC gain curve and boundary tests | PASS — Configure, Build, Test all succeeded |
-| #31 | `f717eff4` | Adds corrected conventional dBFS WDRC static curve and tests | IN PROGRESS at last inspection |
+| #31 | `f717eff4` | Adds corrected conventional dBFS WDRC static curve and tests | PASS — Configure, Build, Test all succeeded |
 
 [Open GitHub Actions](https://github.com/NewSoul/HearAssist/actions)
 
