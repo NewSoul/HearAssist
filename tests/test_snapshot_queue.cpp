@@ -23,6 +23,9 @@ int main() {
     ProcessingSnapshot overflow;
     overflow.output_gain = GainDb{4.0f};
     assert(!queue.try_publish(overflow));
+    ProcessingSnapshot invalid;
+    invalid.left.bands[0].ratio = 0.5f;
+    assert(!queue.try_publish(invalid));
 
     // Consumer gets the newest queued value and discards stale intermediate updates.
     assert(queue.try_consume_latest(snapshot));
