@@ -48,9 +48,8 @@ int main() {
     assert(near(mosl.calculate_gain(Hertz{2000.0f}, DbHL{30.0f}).value(), 13.5f));
     assert(near(mosl.calculate_gain(Hertz{3000.0f}, DbHL{30.0f}).value(), 13.95f));
     assert(near(mosl.calculate_gain(Hertz{6000.0f}, DbHL{30.0f}).value(), 14.7f));
-    assert(near(mosl.calculate_gain(Hertz{6000.0f}, DbHL{60.0f}).value(), 27.9f));
     // Brightness boost only applies for HL < 60 dB.
-    assert(near(mosl.calculate_gain(Hertz{6000.0f}, DbHL{60.0f}).value(), 28.8f));
+    assert(near(mosl.calculate_gain(Hertz{6000.0f}, DbHL{60.0f}).value(), 27.9f));
 
     // Compression ratio and threshold limits.
     assert(near(MoslLegacyModel::compression_ratio(DbHL{0.0f}), 1.0f));
