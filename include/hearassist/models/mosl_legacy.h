@@ -1,6 +1,7 @@
 #pragma once
 
 #include "hearassist/audiogram.h"
+#include "hearassist/compression_params.h"
 
 #include <algorithm>
 
