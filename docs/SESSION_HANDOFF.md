@@ -29,11 +29,10 @@
 - Earlier baseline CI run #12 completed successfully: Configure, Build, Test all passed for unit types, Half-Gain, and audiogram tests.
 
 ## Immediate next actions
-1. Verify GitHub Actions run #17 for commit `bfaa1a1a` (NAL include fix). The previous run #16 failed because the NAL header referenced Hertz without including its declaration; this was corrected by including audiogram.h.
-2. Fix any remaining NAL test failures before proceeding.
-3. Port EarFix MOSL as a separately named legacy model and add numeric tests.
-4. Then review NAL/MOSL signal-level semantics and design a corrected compressor path with explicit dBFS calibration.
-5. Keep legacy parity and corrected behavior separate.
+1. NAL Legacy CI run #17 for commit `bfaa1a1a` passed Configure, Build, and Test.
+2. Port EarFix MOSL as a separately named legacy model and add numeric tests.
+3. Then review NAL/MOSL signal-level semantics and design a corrected compressor path with explicit dBFS calibration.
+4. Keep legacy parity and corrected behavior separate.
 
 ## Safety and scope boundaries
 - No local VS/SDK/WDK installation for current P1.
