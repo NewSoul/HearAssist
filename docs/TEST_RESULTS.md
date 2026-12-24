@@ -34,7 +34,7 @@ Evidence classes:
 | #12 | `350bf2ec` | Strong units, Half-Gain, audiogram interpolation tests | PASS |
 | #16 | `82fd5517` | First NAL Legacy compile attempt | FAIL — `Hertz` declaration was not included in the NAL header; corrected in commit `bfaa1a1a` |
 
-| #17 | `bfaa1a1a` | NAL Legacy with shared Hertz declaration included | IN PROGRESS at last inspection |
+| #17 | `bfaa1a1a` | NAL Legacy implementation and tests; shared Hertz declaration included | PASS — Configure, Build, Test all succeeded |
 
 [Open GitHub Actions](https://github.com/NewSoul/HearAssist/actions)
 
