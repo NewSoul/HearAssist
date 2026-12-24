@@ -46,6 +46,7 @@ Evidence classes:
 | #46 | `fb26a4fa` | Adds deterministic signal fixture tests | FAIL — sine test indexed interleaved stereo as mono; fixed in `73c1f8c6` |
 | #47 | `73c1f8c6` | Corrected stereo fixture sample index | PASS — Configure, Build, Test all succeeded |
 | #54 | `04fc6673` | Adds LR4 six-band splitter with phase-compensated reconstruction tests | PASS — Configure, Build, Test all succeeded |
+| #59 | `ddb73691` | Adds stereo multiband processor prototype and tests | IN PROGRESS at last inspection |
 
 [Open GitHub Actions](https://github.com/NewSoul/HearAssist/actions)
 
