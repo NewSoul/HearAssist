@@ -78,5 +78,5 @@ No conversion between dB HL, dB SPL, and dBFS is inferred from numeric values al
 - Half-Gain and audiogram tests: CI-confirmed.
 - NAL Legacy tests: CI-confirmed (run #17).
 - MOSL Legacy tests: CI-confirmed (run #25).
-- Legacy WDRC curve tests: CI pending (run #28 at last inspection).
+- Legacy WDRC curve tests: CI-confirmed (run #28).
 - Complete audio-block multiband processing, latency, clipping, and real-time behavior: not yet implemented or validated.
