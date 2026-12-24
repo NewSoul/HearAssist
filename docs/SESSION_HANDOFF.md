@@ -2,34 +2,35 @@
 
 **Updated:** 2026-12-24  
 **Current phase:** P1 — portable DSP core  
-**Next task:** check the first GitHub Actions Windows CI run, then implement EarFix legacy model parity tests.
+**Next task:** confirm latest Windows CI run, then continue NAL legacy port and its reference tests.
 
 ## Current project state
 - Product baseline and initial target device are established.
-- Preferred product architecture remains an independent local application; endpoint APO (EFX) + background controller + on-demand UI is the preferred Windows integration hypothesis.
-- EarFix is the DSP algorithm reference; production core should avoid JUCE runtime dependency.
+- Preferred product architecture remains an independent local application; endpoint APO (EFX) + background controller + on-demand UI is still the preferred Windows integration hypothesis.
+- EarFix is the DSP algorithm reference; production core avoids JUCE runtime dependency.
 - The Realtek componentized APO deployment route is documented but not proven on this exact device.
-- User declined installing Visual Studio + SDK + WDK locally because of the large disk footprint. Do not re-recommend that installation for current P1 work.
-- P1 now uses C++17 + CMake and a GitHub Actions hosted Windows runner for compilation/testing. This avoids requiring a local compiler for the initial core work.
+- User declined installing Visual Studio + SDK + WDK locally due to disk footprint. Do not re-recommend that installation for current P1 work.
+- P1 uses C++17 + CMake and GitHub Actions hosted Windows runners for compilation/testing. No local compiler is required for initial core work.
 
-## Last completed work
-- Added `docs/P1_DSP_CORE_PLAN.md`.
-- Added a CMake C++17 project scaffold.
-- Added strongly typed wrappers for dB HL, dB SPL, dBFS, and gain dB. No implicit conversion between these domains is permitted.
-- Added a dependency-free unit test executable.
-- Added `.github/workflows/dsp-core-windows.yml` to build/test on `windows-latest`.
-- Updated README and roadmap to mark P1 active and P0 driver validation deferred.
-- Commit history includes the scaffold files; verify the Actions run before treating the build as passed.
+## Implemented
+- CMake C++17 project scaffold.
+- Strongly typed dB HL, dB SPL, dBFS, and gain dB wrappers; no implicit conversions across domains.
+- Six-frequency binaural audiogram data structure (250, 500, 1000, 2000, 4000, 8000 Hz).
+- EarFix-compatible linear-in-Hz audiogram interpolation, including endpoint clamping.
+- EarFix Half-Gain legacy formula: `clamp(0.5 * hearingLossDb + overallGainOffset, 0, 40)`.
+- Half-Gain reports no compression and a 1:1 ratio.
+- Dependency-free tests for unit separation, Half-Gain gain/offset/clamping, audiogram interpolation, and left/right independence.
+- GitHub Actions Windows workflow. The initial scaffold CI run #4 passed configure, build, and test. The latest run after adding model/audiogram tests is pending at last inspection.
+- CMake uses separate test executables and explicitly keeps runtime assertions enabled in Release builds.
 
 ## Immediate next actions
-1. Inspect the latest GitHub Actions run for the scaffold commit.
-2. Fix any workflow, CMake, or compiler issues found by CI.
-3. Port the audited EarFix Half-Gain model into a pure C++ implementation.
-4. Add numeric reference tests for Half-Gain before moving to NAL legacy and MOSL.
-5. Preserve exact legacy behavior first; do not mix algorithm corrections into the parity port.
-6. Keep all tests synthetic/local; never upload user audio or audiogram data to CI.
+1. Inspect the latest CI run for commit `350bf2ec`; do not mark the new tests passed until that run completes.
+2. If CI passes, record the result in `docs/TEST_RESULTS.md`.
+3. Port EarFix NAL legacy behavior from the audited source and add numerical reference tests.
+4. Then port MOSL and compare all three models before correcting known parameter/unit issues.
+5. Preserve legacy parity first; keep corrections versioned and separate.
 
-## Deferred P0 / safety constraints
+## Safety and scope boundaries
 - No local VS/SDK/WDK installation is required for P1.
 - No SYSVAD or test driver installation.
 - Do not enable TESTSIGNING or disable Secure Boot.
@@ -37,6 +38,7 @@
 - Do not disable or remove Equalizer APO.
 - Do not deploy to the user's Realtek endpoint.
 - Do not claim APO feasibility has been proven.
+- CI uses synthetic test data only; never upload user audio or personal audiograms.
 
 ## Key project documents
 - `README.md`
