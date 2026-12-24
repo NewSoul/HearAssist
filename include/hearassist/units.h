@@ -7,6 +7,7 @@ namespace hearassist {
 template <typename Tag>
 class DecibelQuantity final {
 public:
+    constexpr DecibelQuantity() noexcept : value_(0.0f) {}
     explicit constexpr DecibelQuantity(float value) noexcept : value_(value) {}
 
     [[nodiscard]] constexpr float value() const noexcept {
