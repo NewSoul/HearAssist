@@ -2,7 +2,7 @@
 
 **Updated:** 2026-12-24  
 **Current phase:** P1 — portable DSP core  
-**Next task:** implement the RMS power envelope follower with attack/release smoothing, then add offline WAV tests.
+**Next task:** confirm RMS envelope CI, then build the deterministic offline WAV test harness.
 
 ## Current project state
 - Product baseline and initial target device are established.
@@ -21,14 +21,15 @@
 - MOSL Legacy JUCE-independent port and numeric tests are added; CI run #25 passed Configure, Build, and Test.
 - EarFix processor-level legacy WDRC gain-taper curve is ported as a separate dBFS-typed function with knee -40 dBFS; CI run #28 passed Configure, Build, and Test.
 - A separate corrected conventional WDRC static transfer curve is implemented. It uses an explicit dBFS knee, ratio, soft gain, and makeup gain; it is not substituted for the legacy curve. CI run #31 passed Configure, Build, and Test.
+- A one-pole RMS/power envelope follower is implemented. It uses independent attack/release coefficients, returns typed dBFS, floors silence at -120 dBFS, and sanitizes non-finite samples. Tests cover steady-state sine/DC, attack, release, reset, invalid configuration, and NaN handling; CI run #35 is pending at last inspection.
 - MOSL preserves the source defaults and quirks: brightness boost off, bass emphasis default 1, default 8/200 ms timing, threshold 65 dB SPL, and the same +0.02 low-mid factor offset for bass emphasis levels 1 and 2.
 - Both NAL and MOSL input-level APIs use explicit DbSPL values; there is no implicit dBFS conversion.
 
 ## Immediate next actions
 1. NAL Legacy CI run #17 for commit `bfaa1a1a` passed Configure, Build, and Test.
-1. Implement a power/RMS envelope follower with attack/release coefficients and per-band state.
-2. Add deterministic tests for silence, steady-state level, attack, and release.
-3. Add a WAV test harness for tones, sweeps, impulses, silence, and level steps.
+1. Confirm GitHub Actions run #35 for RMS envelope tests.
+2. Add a deterministic WAV reader/writer test harness for tones, sweeps, impulses, silence, and level steps.
+3. Use the envelope follower and corrected WDRC curve in an offline multiband processing prototype.
 4. Keep model-level SPL metadata separate from digital dBFS processing.
 
 ## Safety and scope boundaries
