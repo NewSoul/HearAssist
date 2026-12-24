@@ -30,9 +30,9 @@
 
 ## Immediate next actions
 1. NAL Legacy CI run #17 for commit `bfaa1a1a` passed Configure, Build, and Test.
-1. Confirm GitHub Actions run #70 for SPSC snapshot queue tests.
+1. Validate snapshots before publishing and assert the target atomic index type is lock-free.
 2. Review the complete sample path for allocations, locks, coefficient changes, and snapshot lifetime.
-3. Design the APO adapter boundary without installing WDK.
+3. Document the future APO adapter boundary without installing WDK.
 4. Benchmark CPU cost before optimizing per-sample gain conversion.
 
 ## Safety and scope boundaries
