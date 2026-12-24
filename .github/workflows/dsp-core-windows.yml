@@ -15,6 +15,7 @@ on:
       - 'include/**'
       - 'src/**'
       - 'tests/**'
+      - 'tools/**'
       - '.github/workflows/dsp-core-windows.yml'
   workflow_dispatch:
 
