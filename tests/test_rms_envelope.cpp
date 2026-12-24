@@ -2,6 +2,7 @@
 
 #include <cassert>
 #include <cmath>
+#include <limits>
 
 using hearassist::DbFS;
 using hearassist::RmsEnvelopeFollower;
