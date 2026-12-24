@@ -2,7 +2,7 @@
 
 **Updated:** 2026-12-24  
 **Current phase:** P1 — portable DSP core  
-**Next task:** implement and test the EarFix legacy multiband WDRC gain curve using explicit dBFS inputs, then begin the corrected compressor design.
+**Next task:** confirm legacy WDRC curve CI, then specify the corrected compressor and signal-level calibration boundary.
 
 ## Current project state
 - Product baseline and initial target device are established.
@@ -19,15 +19,16 @@
 - Half-Gain legacy implementation and tests.
 - NAL Legacy JUCE-independent port and numeric tests. CI run #17 passed Configure, Build, and Test.
 - MOSL Legacy JUCE-independent port and numeric tests are added; CI run #25 passed Configure, Build, and Test.
+- EarFix processor-level legacy WDRC gain-taper curve is ported as a separate dBFS-typed function with knee -40 dBFS; boundary tests are added and CI run #28 is pending at last inspection.
 - MOSL preserves the source defaults and quirks: brightness boost off, bass emphasis default 1, default 8/200 ms timing, threshold 65 dB SPL, and the same +0.02 low-mid factor offset for bass emphasis levels 1 and 2.
 - Both NAL and MOSL input-level APIs use explicit DbSPL values; there is no implicit dBFS conversion.
 
 ## Immediate next actions
 1. NAL Legacy CI run #17 for commit `bfaa1a1a` passed Configure, Build, and Test.
-1. Implement EarFix's processor-level legacy WDRC gain curve as a separate typed dBFS function.
-2. Add boundary and ratio tests for the -40 dBFS knee.
-3. Compare model gain curves and document source quirks.
-4. Design the corrected compressor path with explicit dBFS calibration, preserving Legacy model outputs unchanged.
+1. Confirm GitHub Actions run #28 for legacy WDRC curve tests.
+2. Compare model gain curves and document source quirks.
+3. Specify corrected compressor behavior, separating digital dBFS knee/ratio from acoustic SPL calibration.
+4. Implement corrected processing as a new version, preserving Legacy model outputs unchanged.
 
 ## Safety and scope boundaries
 - No local VS/SDK/WDK installation for current P1.
