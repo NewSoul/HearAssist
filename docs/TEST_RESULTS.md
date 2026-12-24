@@ -50,7 +50,7 @@ Evidence classes:
 | #60 | `650ce14e` | Revised multiband WDRC integration test | PASS — Configure, Build, Test all succeeded |
 | #64 | `0983ac0f` | Offline WAV-to-stereo-processor integration utility and tests | PASS — Configure, Build, Test all succeeded |
 | #67 | `d824a97b` | Adds end-to-end frequency response at 13 frequencies and impulse headroom test | PASS — Configure, Build, Test all succeeded |
-| #70 | `ad173ab7` | Adds bounded SPSC snapshot queue and concurrent stress test | IN PROGRESS at last inspection |
+| #70 | `ad173ab7` | Adds bounded SPSC snapshot queue and concurrent stress test | PASS — Configure, Build, Test all succeeded |
 
 [Open GitHub Actions](https://github.com/NewSoul/HearAssist/actions)
 
