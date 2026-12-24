@@ -47,7 +47,7 @@ Evidence classes:
 | #47 | `73c1f8c6` | Corrected stereo fixture sample index | PASS — Configure, Build, Test all succeeded |
 | #54 | `04fc6673` | Adds LR4 six-band splitter with phase-compensated reconstruction tests | PASS — Configure, Build, Test all succeeded |
 | #59 | `ddb73691` | First stereo multiband processor integration test | FAIL — test assumed a single total-signal RMS level rather than per-band levels; revised test compares quiet/loud response |
-| #60 | `650ce14e` | Revised multiband WDRC integration test | IN PROGRESS at last inspection |
+| #60 | `650ce14e` | Revised multiband WDRC integration test | PASS — Configure, Build, Test all succeeded |
 
 [Open GitHub Actions](https://github.com/NewSoul/HearAssist/actions)
 
