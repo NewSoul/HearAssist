@@ -40,7 +40,7 @@ static std::string make_pcm_fixture(std::uint16_t bits, const std::vector<std::u
             out.put(static_cast<char>((value >> (byte * 8)) & 0xffu));
     }
     if ((data_size & 1u) != 0u)
-        out.put('\\0'); // RIFF chunks are word-aligned.
+        out.put('\0'); // RIFF chunks are word-aligned.
     return out.str();
 }
 
