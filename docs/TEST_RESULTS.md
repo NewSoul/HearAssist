@@ -35,6 +35,7 @@ Evidence classes:
 | #16 | `82fd5517` | First NAL Legacy compile attempt | FAIL — `Hertz` declaration was not included in the NAL header; corrected in commit `bfaa1a1a` |
 
 | #17 | `bfaa1a1a` | NAL Legacy implementation and tests; shared Hertz declaration included | PASS — Configure, Build, Test all succeeded |
+| #22 | `4be665e2` | MOSL Legacy implementation and numeric tests | IN PROGRESS at last inspection |
 
 [Open GitHub Actions](https://github.com/NewSoul/HearAssist/actions)
 
