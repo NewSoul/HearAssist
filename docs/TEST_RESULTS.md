@@ -2,63 +2,57 @@
 
 **Last updated:** 2026-12-24
 
-Use the labels below consistently:
-- **Measured:** directly tested on the user's machine with output recorded.
-- **CI-confirmed:** built and tested on the specified GitHub-hosted runner.
+Evidence classes:
+- **Measured:** tested on user's machine with recorded output.
+- **CI-confirmed:** built/tested on specified GitHub-hosted runner.
 - **Source-confirmed:** observed in source code or INF content.
-- **Documented:** supported by vendor documentation, not yet tested on this machine.
+- **Documented:** supported by vendor documentation, not tested here.
 - **Hypothesis:** design proposal awaiting evidence.
 
-## Confirmed environment measurements
-| Item | Result | Evidence class |
+## Environment measurements
+| Item | Result | Evidence |
 |---|---|---|
 | Windows | Windows 10 Pro 10.0.19045, build 19045 | Measured |
 | Realtek target | ALC897, hardware ID `...DEV_0897...` | Measured |
 | Realtek INF | `oem85.inf`, version 6.0.9239.1 | Measured |
 | Extension class enumeration | No entries returned | Measured |
-| VS/WDK standard paths | Not detected | Measured |
+| VS/WDK standard paths | Not detected at initial inspection | Measured |
 
-## Source/configuration observations
-| Item | Result | Evidence class |
+## Source observations
+| Item | Result | Evidence |
 |---|---|---|
-| Current SFX | Equalizer APO Pre-Mix CLSID | Source/configuration-confirmed |
-| Current MFX | Realtek RtkAPOMFX CLSID | Source/configuration-confirmed |
-| Current EFX | Equalizer APO Post-Mix CLSID | Source/configuration-confirmed |
+| Current SFX/MFX/EFX | Equalizer APO Pre-Mix / Realtek RtkAPOMFX / Equalizer APO Post-Mix | Source/configuration-confirmed |
 | Base INF inspected sections | No componentized AddComponent section found | Source-confirmed |
-| EarFix Half-Gain formula | 0.5 × hearing loss + overall offset, clamped 0–40 dB; no compression | Source-confirmed |
-| EarFix audiogram | Six points at 250, 500, 1000, 2000, 4000, 8000 Hz; linear-in-Hz interpolation | Source-confirmed |
+| Half-Gain | 0.5 × hearing loss + offset, clamped 0..40 dB; no compression | Source-confirmed |
+| Audiogram | Six points; EarFix interpolation is linear in frequency | Source-confirmed |
+| NAL Legacy | Half-gain base, frequency shaping, thresholded level reduction, HL-derived CR, 5/50 or 10/150 ms | Source-confirmed |
 
 ## Portable DSP CI
-| Commit / run | Scope | Result | Evidence |
+| Run | Commit | Scope | Result |
 |---|---|---|---|
-| `b2528114` / run #4 | Initial CMake configure, MSVC build, and unit test on hosted Windows runner | PASS | Configure, Build, Test all succeeded |
-| `350bf2ec` / run #12 | Separate unit/model/audiogram test executables; runtime assertions enabled in Release | PENDING at last check | [GitHub Actions run #12](https://github.com/NewSoul/HearAssist/actions/runs/51588375063) |
+| #4 | `b2528114` | Initial CMake configure/build/test | PASS |
+| #12 | `350bf2ec` | Strong units, Half-Gain, audiogram interpolation tests | PASS |
+| #16 | `82fd5517` | Adds NAL Legacy implementation and tests | PENDING at last inspection |
 
-The CI result applies only to the portable DSP source and synthetic tests. It is not a local build on the user's PC, Windows audio integration, APO validation, or clinical validation.
+[Open GitHub Actions](https://github.com/NewSoul/HearAssist/actions)
 
-## Documented mechanism (not device-tested)
-- Windows Extension INF can extend a base device and create software components.
-- Componentized APO deployment uses a separate APO component INF.
-- SYSVAD provides a Microsoft reference implementation.
+CI applies only to portable C++ and synthetic tests. It does not mean local compilation, Windows audio integration, APO validation, or clinical validation.
 
 ## Not yet proven
-- NAL legacy and MOSL parity tests pass.
-- HearAssist APO compiled or loaded into audiodg.
-- Audio demonstrably passed through HearAssist APO.
-- SYSVAD installation and processing test passed.
-- Realtek Extension INF installed and bound.
-- HearAssist EFX activated on ALC897.
+- NAL Legacy tests pass in CI.
+- MOSL parity tests pass.
+- Corrected compressor behavior has been validated.
+- HearAssist APO compiled, loaded, or processed audio.
+- SYSVAD or Realtek componentized APO deployment works on the target machine.
+- Clinical safety or NAL-NL2 compliance.
 
 ## Test record template
-For every test, record:
 - Date/time:
 - Commit / source revision:
-- OS build:
-- SDK / WDK / VS versions:
-- Device and endpoint:
+- OS / compiler:
 - Exact command / procedure:
 - Expected result:
 - Actual result:
-- Logs / screenshots / measurements:
+- Logs / measurements:
 - Outcome: PASS / FAIL / INCONCLUSIVE
 - Follow-up:
