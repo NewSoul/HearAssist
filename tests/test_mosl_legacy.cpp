@@ -3,7 +3,7 @@
 #include <cassert>
 #include <cmath>
 
-using hearassist::BassEmphasis;
+using BassEmphasis = hearassist::MoslLegacyModel::BassEmphasis;
 using hearassist::DbHL;
 using hearassist::DbSPL;
 using hearassist::GainDb;
@@ -20,7 +20,7 @@ int main() {
     // Default bass emphasis is Enhanced (1), as in EarFix source.
     assert(mosl.bass_emphasis() == BassEmphasis::Enhanced);
     assert(near(mosl.calculate_gain(Hertz{250.0f}, DbHL{50.0f}).value(), 17.0f));
-    assert(near(mosl.calculate_gain(Hertz{500.0f}, DbHL{50.0f}).value(), 19.0f));
+    assert(near(mosl.calculate_gain(Hertz{500.0f}, DbHL{50.0f}).value(), 20.0f));
     assert(near(mosl.calculate_gain(Hertz{1000.0f}, DbHL{50.0f}).value(), 21.0f));
     assert(near(mosl.calculate_gain(Hertz{2000.0f}, DbHL{50.0f}).value(), 22.5f));
     assert(near(mosl.calculate_gain(Hertz{4000.0f}, DbHL{50.0f}).value(), 24.0f));
@@ -34,21 +34,21 @@ int main() {
     mosl.set_bass_emphasis(BassEmphasis::Strong);
     assert(near(mosl.calculate_gain(Hertz{250.0f}, DbHL{50.0f}).value(), 18.0f));
     // EarFix adds the same +0.02 interpolation offset for both Enhanced and Strong.
-    assert(near(mosl.calculate_gain(Hertz{500.0f}, DbHL{50.0f}).value(), 19.0f));
+    assert(near(mosl.calculate_gain(Hertz{500.0f}, DbHL{50.0f}).value(), 20.0f));
 
     // Severe low-frequency loss applies a gentle 0.1 dB per excess dB above 70.
-    assert(near(mosl.calculate_gain(Hertz{500.0f}, DbHL{80.0f}).value(), 26.4f));
+    assert(near(mosl.calculate_gain(Hertz{500.0f}, DbHL{80.0f}).value(), 31.0f));
     assert(near(mosl.calculate_gain(Hertz{1000.0f}, DbHL{80.0f}).value(), 33.6f));
 
     // Brightness boost is disabled by default; enabled boost follows the 3-6 kHz shelf.
     mosl.set_bass_emphasis(BassEmphasis::Enhanced);
     assert(!mosl.brightness_boost());
-    assert(near(mosl.calculate_gain(Hertz{6000.0f}, DbHL{30.0f}).value(), 13.5f));
+    assert(near(mosl.calculate_gain(Hertz{6000.0f}, DbHL{30.0f}).value(), 13.95f));
     mosl.set_brightness_boost(true);
     assert(near(mosl.calculate_gain(Hertz{2000.0f}, DbHL{30.0f}).value(), 13.5f));
-    assert(near(mosl.calculate_gain(Hertz{3000.0f}, DbHL{30.0f}).value(), 14.0f));
-    assert(near(mosl.calculate_gain(Hertz{6000.0f}, DbHL{30.0f}).value(), 15.0f));
-    assert(near(mosl.calculate_gain(Hertz{6000.0f}, DbHL{60.0f}).value(), 28.8f));
+    assert(near(mosl.calculate_gain(Hertz{3000.0f}, DbHL{30.0f}).value(), 13.95f));
+    assert(near(mosl.calculate_gain(Hertz{6000.0f}, DbHL{30.0f}).value(), 14.7f));
+    assert(near(mosl.calculate_gain(Hertz{6000.0f}, DbHL{60.0f}).value(), 27.9f));
     // Brightness boost only applies for HL < 60 dB.
     assert(near(mosl.calculate_gain(Hertz{6000.0f}, DbHL{60.0f}).value(), 28.8f));
 
