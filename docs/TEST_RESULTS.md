@@ -1,6 +1,6 @@
 # Test Results and Evidence Ledger
 
-**Last updated:** 2026-12-23
+**Last updated:** 2026-12-24
 
 Use the labels below consistently:
 - **Measured:** directly tested on the user's machine with output recorded.
@@ -38,6 +38,15 @@ Use the labels below consistently:
 - SYSVAD installation and processing test passed.
 - Realtek Extension INF installed and bound.
 - HearAssist EFX activated on ALC897.
+
+## Portable DSP CI
+
+| Commit / run | Scope | Result | Evidence |
+|---|---|---|---|
+| `b2528114` / run #4 | CMake configure, MSVC build, initial unit tests on GitHub-hosted Windows runner | PASS | All three workflow steps completed successfully |
+| `2c63a760` / run #7 | Adds EarFix Half-Gain legacy formula and boundary tests | IN PROGRESS at last check | GitHub Actions run 51588177203 |
+
+The hosted CI result validates the repository's portable C++ build only. It does not mean the code has been compiled on the user's PC, integrated with Windows audio, or clinically validated.
 
 ## Test record template
 For every test, record:
