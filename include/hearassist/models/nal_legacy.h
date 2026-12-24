@@ -1,6 +1,6 @@
 #pragma once
 
-#include "hearassist/units.h"
+#include "hearassist/audiogram.h"
 
 #include <algorithm>
 
