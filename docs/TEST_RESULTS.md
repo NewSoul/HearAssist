@@ -41,7 +41,7 @@ Evidence classes:
 | #31 | `f717eff4` | Adds corrected conventional dBFS WDRC static curve and tests | PASS — Configure, Build, Test all succeeded |
 | #35 | `f7b80a08` | First asymmetric power detector attempt | FAIL — steady-state sine test showed detector bias; implementation redesigned with a separate RMS integration stage |
 | #37 | `1a76eb1b` | Two-stage RMS envelope detector with independent attack/release smoothing | PASS — Configure, Build, Test all succeeded |
-| #39 | `10af5bbe` | Offline WAV PCM/float reader-writer and test fixtures | IN PROGRESS at last inspection |
+| #39 | `10af5bbe` | Offline WAV PCM/float reader-writer and test fixtures | PASS — Configure, Build, Test all succeeded |
 
 [Open GitHub Actions](https://github.com/NewSoul/HearAssist/actions)
 
