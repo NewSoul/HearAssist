@@ -30,10 +30,10 @@
 
 ## Immediate next actions
 1. NAL Legacy CI run #17 for commit `bfaa1a1a` passed Configure, Build, and Test.
-1. Validate snapshots before publishing and assert the target atomic index type is lock-free.
+1. Document the real-time processing contract and APO adapter boundary.
 2. Review the complete sample path for allocations, locks, coefficient changes, and snapshot lifetime.
-3. Document the future APO adapter boundary without installing WDK.
-4. Benchmark CPU cost before optimizing per-sample gain conversion.
+3. Profile CPU cost on a representative Windows x64 target before optimizing per-sample gain conversion.
+4. Keep APO/WDK integration deferred until the portable DSP is stable.
 
 ## Safety and scope boundaries
 - No local VS/SDK/WDK installation for current P1.
