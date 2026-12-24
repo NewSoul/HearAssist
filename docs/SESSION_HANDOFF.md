@@ -30,10 +30,10 @@
 
 ## Immediate next actions
 1. NAL Legacy CI run #17 for commit `bfaa1a1a` passed Configure, Build, and Test.
-1. Add end-to-end frequency-response and transient tests using the offline WAV harness.
+1. Confirm GitHub Actions run #67 for end-to-end frequency response.
 2. Review real-time path for allocations, locks, coefficient updates, and configuration lifetime.
-3. Benchmark CPU cost before optimizing per-sample gain conversion.
-4. Keep the offline harness separate from the real-time production path.
+3. Design a safe immutable parameter-snapshot handoff for a future APO/service boundary.
+4. Benchmark CPU cost before optimizing per-sample gain conversion.
 
 ## Safety and scope boundaries
 - No local VS/SDK/WDK installation for current P1.
