@@ -2,8 +2,8 @@
 
 HearAssist is a planned, fully local Windows desktop hearing-assistance application.
 
-**Current phase:** P0 — feasibility and architecture validation  
-**Status date:** 2026-12-23
+**Current phase:** P1 — portable DSP core  
+**Status date:** 2026-12-24
 
 ## Product constraints
 - Local processing only; no GPT, cloud API, telemetry dependency, or AI service.
@@ -22,15 +22,21 @@ HearAssist is a planned, fully local Windows desktop hearing-assistance applicat
 - Endpoint GUID: `{EC675CF8-EAFB-4332-813C-8C882DB53595}`.
 - Driver INF `oem85.inf`, Realtek 6.0.9239.1.
 
+## Development strategy
+- Build the portable DSP core in standard C++17, independent of JUCE and Windows driver APIs.
+- Use GitHub Actions hosted Windows runners for the first MSVC build/test cycle; no local VS/WDK installation is required for this phase.
+- Defer SYSVAD/APO and local WDK setup until the DSP core is validated.
+
 ## Project documents
 - [Project baseline](docs/PROJECT_BASELINE.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Technical decisions](docs/TECHNICAL_DECISIONS.md)
 - [Roadmap](docs/DEVELOPMENT_ROADMAP.md)
+- [P1 DSP core plan](docs/P1_DSP_CORE_PLAN.md)
 - [Environment](docs/ENVIRONMENT.md)
 - [EarFix algorithm analysis](docs/EARFIX_ALGORITHM_ANALYSIS.md)
 - [Windows APO research](docs/WINDOWS_APO_RESEARCH.md)
 - [Test results and evidence ledger](docs/TEST_RESULTS.md)
 - [Session handoff](docs/SESSION_HANDOFF.md)
 
-Source directories will be added after P0 validation.
+Initial portable build scaffold is under `include/hearassist/`, `tests/`, and `.github/workflows/`.
