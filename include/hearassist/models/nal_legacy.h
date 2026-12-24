@@ -1,18 +1,11 @@
 #pragma once
 
 #include "hearassist/audiogram.h"
+#include "hearassist/compression_params.h"
 
 #include <algorithm>
 
 namespace hearassist {
-
-struct CompressionParams final {
-    DbSPL threshold{50.0f};
-    float ratio = 1.0f;
-    float attack_ms = 5.0f;
-    float release_ms = 100.0f;
-    GainDb makeup_gain{0.0f};
-};
 
 // Faithful, JUCE-independent port of EarFix NALModel.
 // This is an NAL-inspired legacy model, not a claim of NAL-NL2 compliance.
