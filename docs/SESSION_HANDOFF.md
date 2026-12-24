@@ -2,7 +2,7 @@
 
 **Updated:** 2026-12-24  
 **Current phase:** P1 — portable DSP core  
-**Next task:** verify NAL Legacy CI; then port MOSL with source-parity tests.
+**Next task:** verify MOSL Legacy CI; then begin model comparison and corrected compressor design.
 
 ## Current project state
 - Product baseline and initial target device are established.
@@ -17,22 +17,17 @@
 - Strongly typed dB HL, dB SPL, dBFS, and gain dB wrappers.
 - Six-frequency binaural audiogram (250, 500, 1000, 2000, 4000, 8000 Hz) and EarFix-compatible linear-in-Hz interpolation with endpoint clamping.
 - Half-Gain legacy implementation and tests.
-- NAL Legacy JUCE-independent port:
-  - Half-gain base plus original low/high frequency shaping.
-  - Original hearing-loss-dependent compression ratio, clamped 1.5..3.0.
-  - Default 50 dB SPL threshold, setter clamped 30..60 dB SPL.
-  - Fast 5/50 ms and Slow 10/150 ms attack/release.
-  - Overall gain offset and final 0..40 dB clamp.
-  - Input level API is explicitly DbSPL; no implicit dBFS conversion is provided.
-- Tests cover NAL frequency adjustments, threshold behavior, compression ratio, time constants, overall offset, and gain clamp.
-- Latest NAL CI run #16 is pending at last inspection. Do not claim NAL tests pass until this run completes.
-- Earlier baseline CI run #12 completed successfully: Configure, Build, Test all passed for unit types, Half-Gain, and audiogram tests.
+- NAL Legacy JUCE-independent port and numeric tests. CI run #17 passed Configure, Build, and Test.
+- MOSL Legacy JUCE-independent port and numeric tests are now added; CI run #22 is pending at last inspection.
+- MOSL preserves the source defaults and quirks: brightness boost off, bass emphasis default 1, default 8/200 ms timing, threshold 65 dB SPL, and the same +0.02 low-mid factor offset for bass emphasis levels 1 and 2.
+- Both NAL and MOSL input-level APIs use explicit DbSPL values; there is no implicit dBFS conversion.
 
 ## Immediate next actions
 1. NAL Legacy CI run #17 for commit `bfaa1a1a` passed Configure, Build, and Test.
-2. Port EarFix MOSL as a separately named legacy model and add numeric tests.
-3. Then review NAL/MOSL signal-level semantics and design a corrected compressor path with explicit dBFS calibration.
-4. Keep legacy parity and corrected behavior separate.
+1. Confirm GitHub Actions run #22 for the MOSL commit.
+2. If successful, record the full legacy-model parity baseline.
+3. Compare model gain curves and document source quirks.
+4. Design a corrected compressor path with explicit dBFS calibration, preserving Legacy model outputs unchanged.
 
 ## Safety and scope boundaries
 - No local VS/SDK/WDK installation for current P1.
