@@ -30,9 +30,9 @@
 
 ## Immediate next actions
 1. NAL Legacy CI run #17 for commit `bfaa1a1a` passed Configure, Build, and Test.
-1. Confirm GitHub Actions run #67 for end-to-end frequency response.
-2. Review real-time path for allocations, locks, coefficient updates, and configuration lifetime.
-3. Design a safe immutable parameter-snapshot handoff for a future APO/service boundary.
+1. Implement a bounded SPSC queue for immutable processing snapshots, with no locks or allocations.
+2. Test queue ordering, overflow behavior, wraparound, and concurrent producer/consumer use.
+3. Review the complete sample path for allocations, locks, and configuration lifetime.
 4. Benchmark CPU cost before optimizing per-sample gain conversion.
 
 ## Safety and scope boundaries
