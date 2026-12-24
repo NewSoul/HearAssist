@@ -30,9 +30,9 @@
 
 ## Immediate next actions
 1. NAL Legacy CI run #17 for commit `bfaa1a1a` passed Configure, Build, and Test.
-1. Add an offline WAV-to-processor integration utility and deterministic end-to-end test.
-2. Measure input/output RMS, peak, and gain for generated test signals.
-3. Add explicit headroom/peak tests; do not silently hard-clip.
+1. Confirm GitHub Actions run #64 for offline WAV integration.
+2. Add frequency sweep response reporting and peak/transient measurements.
+3. Review real-time path for allocations, locks, and configuration lifetime.
 4. Keep the offline harness separate from the real-time production path.
 
 ## Safety and scope boundaries
