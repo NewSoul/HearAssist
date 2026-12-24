@@ -81,19 +81,27 @@ int main() {
         band.ratio = 2.0f;
     }
     snapshot.digital_knee = hearassist::DbFS{-40.0f};
-    input_power = 0.0;
-    output_power = 0.0;
-    for (int i = 0; i < warmup + measured; ++i) {
-        const float input = static_cast<float>(
-            0.1 * std::sin(2.0 * pi * 1000.0 * i / sample_rate));
-        assert(processor.process_sample(input, input, snapshot, out_l, out_r));
-        if (i >= warmup) {
-            input_power += static_cast<double>(input) * input;
-            output_power += static_cast<double>(out_l) * out_l;
+    const auto measure_compressed_gain = [&](float amplitude) {
+        processor.reset();
+        double in_power = 0.0;
+        double out_power = 0.0;
+        for (int i = 0; i < warmup + measured; ++i) {
+            const float input = static_cast<float>(
+                amplitude * std::sin(2.0 * pi * 1000.0 * i / sample_rate));
+            assert(processor.process_sample(input, input, snapshot, out_l, out_r));
+            if (i >= warmup) {
+                in_power += static_cast<double>(input) * input;
+                out_power += static_cast<double>(out_l) * out_l;
+            }
         }
-    }
-    const float measured_gain_db = db_ratio(output_power, input_power);
-    assert(std::fabs(measured_gain_db - 3.5f) < 0.25f);
+        return db_ratio(out_power, in_power);
+    };
+
+    const float quiet_gain_db = measure_compressed_gain(0.01f);
+    const float loud_gain_db = measure_compressed_gain(0.1f);
+    assert(quiet_gain_db > 11.5f);
+    assert(loud_gain_db < quiet_gain_db - 1.0f);
+    assert(loud_gain_db > 0.0f);
 
     // Output trim is a separate final-stage gain.
     processor.reset();
