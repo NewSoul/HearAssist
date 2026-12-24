@@ -16,6 +16,7 @@ include(CTest)
 if(BUILD_TESTING)
     add_executable(hearassist_dsp_tests
         tests/test_units.cpp
+        tests/test_half_gain.cpp
     )
     target_link_libraries(hearassist_dsp_tests PRIVATE hearassist_dsp)
     add_test(NAME hearassist_dsp_tests COMMAND hearassist_dsp_tests)
