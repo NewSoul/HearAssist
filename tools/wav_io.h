@@ -219,6 +219,9 @@ inline bool write_wav_float32(
 
     const auto data_size = static_cast<std::uint32_t>(data_size_64);
     const auto block_align = static_cast<std::uint16_t>(audio.channels * sizeof(float));
+    if (audio.sample_rate > std::numeric_limits<std::uint32_t>::max() /
+                                static_cast<std::uint32_t>(block_align))
+        return fail("byte rate exceeds WAV format limit");
     const auto byte_rate = audio.sample_rate * static_cast<std::uint32_t>(block_align);
 
     out.write("RIFF", 4);
