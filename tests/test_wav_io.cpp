@@ -28,7 +28,7 @@ static std::string make_pcm_fixture(std::uint16_t bits, const std::vector<std::u
     const std::uint32_t bytes_per_sample = bits / 8;
     const std::uint32_t data_size = static_cast<std::uint32_t>(values.size()) * bytes_per_sample;
     std::ostringstream out(std::ios::binary);
-    out.write("RIFF", 4); put32(out, 36u + data_size); out.write("WAVE", 4);
+    out.write("RIFF", 4); put32(out, 36u + data_size + (data_size & 1u)); out.write("WAVE", 4);
     out.write("fmt ", 4); put32(out, 16);
     put16(out, 1); put16(out, 1); put32(out, 48000);
     put32(out, 48000u * bytes_per_sample);
@@ -39,6 +39,8 @@ static std::string make_pcm_fixture(std::uint16_t bits, const std::vector<std::u
         for (std::uint32_t byte = 0; byte < bytes_per_sample; ++byte)
             out.put(static_cast<char>((value >> (byte * 8)) & 0xffu));
     }
+    if ((data_size & 1u) != 0u)
+        out.put('\\0'); // RIFF chunks are word-aligned.
     return out.str();
 }
 
