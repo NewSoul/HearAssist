@@ -23,14 +23,21 @@ static void put32(std::ostream& out, std::uint32_t v) {
     out.write(b, 4);
 }
 
-static std::string make_pcm16_fixture() {
+static std::string make_pcm_fixture(std::uint16_t bits, const std::vector<std::uint32_t>& values) {
+    const std::uint32_t bytes_per_sample = bits / 8;
+    const std::uint32_t data_size = static_cast<std::uint32_t>(values.size()) * bytes_per_sample;
     std::ostringstream out(std::ios::binary);
-    out.write("RIFF", 4); put32(out, 42); out.write("WAVE", 4);
+    out.write("RIFF", 4); put32(out, 36u + data_size); out.write("WAVE", 4);
     out.write("fmt ", 4); put32(out, 16);
     put16(out, 1); put16(out, 1); put32(out, 48000);
-    put32(out, 96000); put16(out, 2); put16(out, 16);
-    out.write("data", 4); put32(out, 6);
-    put16(out, 0x8000); put16(out, 0); put16(out, 0x7fff);
+    put32(out, 48000u * bytes_per_sample);
+    put16(out, static_cast<std::uint16_t>(bytes_per_sample));
+    put16(out, bits);
+    out.write("data", 4); put32(out, data_size);
+    for (std::uint32_t value : values) {
+        for (std::uint32_t byte = 0; byte < bytes_per_sample; ++byte)
+            out.put(static_cast<char>((value >> (byte * 8)) & 0xffu));
+    }
     return out.str();
 }
 
@@ -58,7 +65,7 @@ int main() {
         assert(std::fabs(decoded.interleaved[i] - source.interleaved[i]) < 1.0e-7f);
 
     // PCM16 decoding including signed minimum and maximum.
-    std::istringstream pcm16(make_pcm16_fixture(), std::ios::binary);
+    std::istringstream pcm16(make_pcm_fixture(16, {0x8000u, 0u, 0x7fffu}), std::ios::binary);
     WavAudio pcm;
     assert(read_wav(pcm16, pcm, &error));
     assert(pcm.sample_rate == 48000);
@@ -67,6 +74,22 @@ int main() {
     assert(pcm.interleaved[0] == -1.0f);
     assert(pcm.interleaved[1] == 0.0f);
     assert(std::fabs(pcm.interleaved[2] - (32767.0f / 32768.0f)) < 1.0e-7f);
+
+    // PCM24 decoding and sign extension.
+    std::istringstream pcm24(make_pcm_fixture(24, {0x800000u, 0u, 0x7fffffu}), std::ios::binary);
+    WavAudio pcm24_audio;
+    assert(read_wav(pcm24, pcm24_audio, &error));
+    assert(pcm24_audio.interleaved[0] == -1.0f);
+    assert(pcm24_audio.interleaved[1] == 0.0f);
+    assert(std::fabs(pcm24_audio.interleaved[2] - (8388607.0f / 8388608.0f)) < 1.0e-7f);
+
+    // PCM32 decoding and signed range.
+    std::istringstream pcm32(make_pcm_fixture(32, {0x80000000u, 0u, 0x7fffffffu}), std::ios::binary);
+    WavAudio pcm32_audio;
+    assert(read_wav(pcm32, pcm32_audio, &error));
+    assert(pcm32_audio.interleaved[0] == -1.0f);
+    assert(pcm32_audio.interleaved[1] == 0.0f);
+    assert(pcm32_audio.interleaved[2] > 0.999999f);
 
     // Reject malformed and truncated streams.
     std::istringstream invalid("not a wave", std::ios::binary);
